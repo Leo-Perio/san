@@ -23,6 +23,8 @@ import java.util.Arrays;
 import java.util.Scanner;
 
 public class san {
+    public static ArrayList<Integer> stack = new ArrayList<Integer>();
+
     public static String[][] parseFile(String fileName) throws FileNotFoundException {
 	File file = new File(fileName);
 
@@ -49,28 +51,44 @@ public class san {
 	}
 	return tokenized;
     }
-    
+
+    public void exec(String[] line) {
+	String arg = line[0];
+	switch (arg) {
+	case "PRINT":
+	    String val = program[line][1];
+	    if (val.charAt(0) == val.charAt(val.length()-1) && val.charAt(0) == ';') {
+		System.out.print(val.substring(1, val.length()-1));
+	    } else {
+		System.out.print(stack.get(stack.size()-1-Integer.parseInt(val)));
+	    }
+	    if (program[line].length == 3) {
+		System.out.println();
+	    }
+	    break;
+	case "ADDTOP2":
+	    stack.add(stack.get(stack.size()-1) + stack.get(stack.size()-2));
+	    line++;
+	    break;
+	case "SUBTOP2":
+	    stack.add(stack.get(stack.size()-2) - stack.get(stack.size()-1));
+	    line++;
+	    break;
+	case "PRINTTOP":
+	    System.out.println(stack.get(stack.size()-1));
+	    line++;
+	    break;
+	case "
+	}
+    }
     public static int executor(String[][] program) {
-	ArrayList<Integer> stack = new ArrayList<Integer>();
-	int line = 0;
+      	int line = 0;
 	while (line < program.length) {
 	    String arg = program[line][0];
 	    switch (arg) {
 	    case "GOTO":
 		line = Integer.parseInt(program[line][1])-1;
        		break;
-	    case "PRINT":
-          	String val = program[line][1];
-		if (val.charAt(0) == val.charAt(val.length()-1) && val.charAt(0) == ';') {
-		    System.out.print(val.substring(1, val.length()-1));
-		} else {
-		    System.out.print(stack.get(stack.size()-1-Integer.parseInt(val)));
-		}
-		if (program[line].length == 3) {
-		    System.out.println();
-		}
-		line++;
-		break;
 	    case ";":
 		line++;
 		break;
@@ -82,19 +100,12 @@ public class san {
 		}
 		line++;
 		break;
-	    case "ADDTOP2":
-		stack.add(stack.get(stack.size()-1) + stack.get(stack.size()-2));
-		line++;
-		break;
-	    case "SUBTOP2":
-		stack.add(stack.get(stack.size()-2) - stack.get(stack.size()-1));
-		line++;
-		break;
 	    case "PRINTTOP":
 		System.out.println(stack.get(stack.size()-1));
 		line++;
 		break;
-	    
+	    default:
+		exec(program[line][]);
 	    }
 	}
 	return 0;
