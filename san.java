@@ -94,7 +94,54 @@ public class san {
 		System.out.println(stack.get(stack.size()-1));
 		line++;
 		break;
-	    
+	    /* This will be the hardest to do logic with.
+	     * 
+	     * We'll compare either the top or a specified thing in the stack,
+	     * with another thing. The numbers to compare will probably be
+	     * {TOP,'num',num}, where quotes means an actual integer, and
+	     * no quotes means something in the stack. I'll just add three
+	     * comparisons: <, >, and =. And the next argument will be an integer,
+	     * which will be the number of lines that you want to be executed if true.
+	     * 
+	     * Example for reference:
+	     * ;; if the number at the top of the stack is greater than 3, execute ;;
+	     * ;;  the next 3 lines                                                ;;
+	     * (IF 0 < '3' THEN 3)
+	     */
+	    case "IF":
+		String arg1 = program[line][1];
+		String arg2 = program[line][3];
+		
+		int intArg1;
+		int intArg2;
+
+		// I'm gonna kill myself.
+		if (arg1.charAt(0) == '\'') {
+		    intArg1 = Integer.parseInt(arg1.substring(1,2));
+		} else {
+		    intArg1 = stack.get(stack.size() - 1 - Integer.parseInt(arg1));
+		}
+		if (arg2.charAt(0) == '\'') {
+		    intArg2 = Integer.parseInt(arg2.substring(1,2));
+		} else {
+		    intArg2 = stack.get(stack.size() - 1 - Integer.parseInt(arg2));
+		}
+		
+		char compare = program[line][2].charAt(0);
+		int linesToMove = Integer.parseInt(program[line][5]);
+		switch (compare) {
+		    case '>':
+			if (!(intArg1 > intArg2))
+			    line += linesToMove;
+		    case '<':
+			if (!(intArg1 < intArg2))
+			    line += linesToMove;
+		    case '=':
+			if (!(intArg1 == intArg2))
+			    line += linesToMove;
+		}
+		line++;
+		break;
 	    }
 	}
 	return 0;
