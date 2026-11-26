@@ -1,0 +1,2 @@
+(PRINT n ;HELLO;)
+(GOTO 1)
